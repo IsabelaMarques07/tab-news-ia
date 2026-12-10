@@ -6,7 +6,8 @@ Projeto do curso de IA do Filipe Deschamps: um site em Next.js.
 
 - Next.js (App Router, Turbopack), com versão fixada em `package.json`
 - React
-- JavaScript puro (sem TypeScript, Tailwind, ESLint ou `next.config`)
+- JavaScript puro (sem TypeScript, Tailwind ou `next.config`)
+- ESLint (`eslint-config-next/core-web-vitals`) e Prettier (configuração padrão)
 - Node.js 24
 
 ## Comandos
@@ -14,6 +15,8 @@ Projeto do curso de IA do Filipe Deschamps: um site em Next.js.
 - `npm run dev`: servidor de desenvolvimento em http://localhost:3000
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
+- `npm run lint`: verifica o código com o ESLint
+- `npm run format`: formata os arquivos com o Prettier
 
 ## Convenções
 
