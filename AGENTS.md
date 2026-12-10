@@ -8,6 +8,7 @@ Projeto do curso de IA do Filipe Deschamps: um site em Next.js.
 - React
 - JavaScript puro (sem TypeScript, Tailwind ou `next.config`)
 - ESLint (`eslint-config-next/core-web-vitals`) e Prettier (configuração padrão)
+- Husky + lint-staged: o hook de pre-commit roda `eslint --fix` e `prettier --write` nos arquivos staged
 - Node.js 24
 
 ## Comandos
