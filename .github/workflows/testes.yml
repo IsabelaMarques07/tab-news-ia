@@ -17,5 +17,8 @@ jobs:
 
       - run: npm ci
 
+      - name: Sobe o Postgres
+        run: docker compose -f infra/compose.yaml up -d
+
       - name: Build e testes
         run: npm test
