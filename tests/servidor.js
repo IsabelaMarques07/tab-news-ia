@@ -1,9 +1,29 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import { query } from "../infra/database.js";
 
-// Sobe o build de produção (`next start`) antes dos testes e o desliga ao final.
+// Espera o banco aceitar conexões, sobe o build de produção (`next start`)
+// antes dos testes e o desliga ao final.
 const PORTA = 3100;
 const URL_BASE = `http://localhost:${PORTA}`;
+
+async function esperarBanco(limiteEmMs = 30_000) {
+  const inicio = Date.now();
+  while (true) {
+    try {
+      await query("SELECT 1;");
+      return;
+    } catch (erro) {
+      if (Date.now() - inicio > limiteEmMs) {
+        throw new Error(
+          `O banco não respondeu em ${limiteEmMs / 1000} s. Ele está de pé? (docker compose -f infra/compose.yaml up -d)`,
+          { cause: erro },
+        );
+      }
+      await new Promise((resolver) => setTimeout(resolver, 250));
+    }
+  }
+}
 
 async function esperarServidor(processo, limiteEmMs = 30_000) {
   const inicio = Date.now();
@@ -22,6 +42,8 @@ async function esperarServidor(processo, limiteEmMs = 30_000) {
 }
 
 export default async function iniciarServidor({ provide }) {
+  await esperarBanco();
+
   const binarioDoNext = createRequire(import.meta.url).resolve(
     "next/dist/bin/next",
   );
