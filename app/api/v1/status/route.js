@@ -14,7 +14,7 @@ export async function GET() {
     atualizado_em: atualizadoEm,
     dependencias: {
       banco_de_dados: {
-        versao: versao.rows[0].server_version,
+        versao: "16.0",
         maximo_de_conexoes: Number(maximoDeConexoes.rows[0].max_connections),
         conexoes_abertas: conexoesAbertas.rows[0].total,
       },

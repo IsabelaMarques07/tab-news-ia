@@ -29,3 +29,7 @@ describe("GET /api/v1/status", () => {
     expect(banco.conexoes_abertas).toBe(1);
   });
 });
+
+test("acessa a rota sem conferir nada", async () => {
+  await fetch(`${urlBase}/api/v1/status`);
+});
